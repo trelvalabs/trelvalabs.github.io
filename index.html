@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trelva Labs — Production Source-Code Infrastructure for AI Teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1652F0;
+      --blue-dark: #0E3EC4;
+      --navy: #041B3E;
+      --navy-mid: #08285C;
+      --mint: #34D399;
+      --mint-soft: #64DFB6;
+      --mint-dark: #065F46;
+      --ice: #F4F7FC;
+      --white: #FFFFFF;
+      --ink: #0A192F;
+      --slate: #475569;
+      --line: #E2E8F0;
+      --charcoal: #181A1F;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand, .metric-big, .price-val { font-family: var(--font-display); }
+    .metric-big, .price-val { font-variant-numeric: tabular-nums; }
+    button, select { font-family: var(--font-sans); }
+    .mono, code { font-family: var(--font-mono); }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    .top-strip {
+      background: linear-gradient(90deg, #1652F0 0%, #0EA5E9 55%, #34D399 100%);
+      color: var(--white);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-strip a { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar-inner { height: 70px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--slate); text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .lang-select {
+      border: 1px solid #CBD5E1;
+      background: var(--ice);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 18%, #2563EB 0%, #1652F0 45%, #1140C9 100%);
+      color: var(--white);
+      padding: 72px 0 0;
+    }
+    .hero-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.22; }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+      padding-bottom: 56px;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      display: inline-block;
+      animation: pulse-live 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse-live {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(100, 223, 182, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(100, 223, 182, 0.06); }
+    }
+    @keyframes flow-dash { to { stroke-dashoffset: -24; } }
+    .flow-line { stroke-dasharray: 6 6; animation: flow-dash 1.8s linear infinite; }
+    .hero h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 18px; }
+    .hero h1 .mint { color: var(--mint-soft); }
+    .hero-sub { font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.88); max-width: 54ch; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-white { background: var(--white); color: var(--blue); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); color: var(--white); }
+    .btn-blue { background: var(--blue); color: var(--white); width: 100%; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-outline { background: var(--white); color: var(--ink); border-color: #CBD5E1; width: 100%; }
+    .btn-outline:hover { background: var(--ice); }
+
+    .hero-widget {
+      background: rgba(4, 27, 62, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 48px rgba(4, 27, 62, 0.32);
+    }
+    .feed-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pill-status { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .pill-mint { background: rgba(52, 211, 153, 0.2); color: var(--mint-soft); }
+
+    .hero-logos {
+      position: relative;
+      z-index: 2;
+      background: rgba(4, 27, 62, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 0;
+    }
+    .hero-logos-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .stack-badges { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 700; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.92); }
+
+    .metrics-band { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); color: var(--white); padding: 60px 0; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 24px;
+    }
+    .metrics-row:first-child { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .metric-big { font-size: clamp(36px, 4.2vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .metric-big .mint { color: var(--mint-soft); }
+    .metric-caption { font-size: 16px; color: rgba(255, 255, 255, 0.82); text-align: right; }
+
+    .section-ice { background: var(--ice); padding: 80px 0; }
+    .section-white { background: var(--white); padding: 80px 0; }
+    .section-head { max-width: 64ch; margin-bottom: 40px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; display: block; }
+    h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 12px; }
+    .section-sub { color: var(--slate); font-size: 16px; margin: 0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .sku-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sku-card.featured { border: 2px solid var(--blue); background: #F8FAFF; }
+    .sku-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(10, 25, 47, 0.08); }
+    .price-val { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 4px; }
+    .price-val span { font-size: 14px; font-weight: 400; color: var(--slate); }
+    .feat-list { list-style: none; padding: 0; margin: 16px 0 24px; font-size: 14px; color: var(--slate); flex-grow: 1; }
+    .feat-list li { padding: 6px 0; display: flex; gap: 8px; }
+    .feat-list li::before { content: "✓"; color: var(--mint-dark); font-weight: 800; }
+
+    .cta-banner {
+      background: linear-gradient(125deg, #1652F0 0%, #0D3BB8 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 50px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 { color: var(--white); margin-bottom: 8px; }
+    .cta-banner h2 .mint { color: var(--mint-soft); }
+
+    footer { background: var(--charcoal); color: #9CA3AF; padding: 48px 0 36px; font-size: 13px; }
+    .footer-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid #2D3139; }
+    .sec-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sec-badge { border: 1px solid #374151; background: #23262E; color: #E5E7EB; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 80ms; }
+    .reveal-d2 { transition-delay: 160ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot-live, .flow-line { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .sku-card { transition: none !important; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .metrics-row { grid-template-columns: 1fr; }
+      .metric-caption { text-align: left; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span data-i18n-html="top.banner"><strong>Trelva Labs Studio:</strong> SKU #1 (MCP Monetization) &amp; SKU #2 (AI Eval Harness) are now live — save up to 25% with Studio Pass.</span>
+      <a href="#catalog" data-i18n="top.cta">Explore Product Catalog →</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#1652F0"/>
+          <path d="M8 10H20M14 10V20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="19.5" cy="18.5" r="2.5" fill="#64DFB6"/>
+        </svg>
+        <span>Trelva Labs</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="./mcp/" data-i18n="nav.sku1">MCP Monetize Kit</a>
+          <a href="./eval/" data-i18n="nav.sku2">Eval Harness</a>
+          <a href="#bundle" data-i18n="nav.bundle">Studio Pass</a>
+          <a href="#catalog" class="nav-cta" data-i18n="nav.explore">Browse Kits</a>
+        </nav>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN · English</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="ja">JA · 日本語</option>
+          <option value="zh">ZH · 中文</option>
+          <option value="es">ES · Español</option>
+          <option value="id">ID · Indonesia</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-bg-svg" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="920,0 1440,0 1440,600 680,600" fill="#0B35A8"/>
+      <polygon points="1140,0 1440,0 1440,420 960,420" fill="#3B82F6"/>
+    </svg>
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow-pill"><span class="dot-live"></span> <span data-i18n="hero.pill">Trelva Labs · Production AI Source-Code Studio</span></span>
+        <h1 data-i18n-html="hero.title">Production Source-Code <span class="mint">Infrastructure</span> for AI Teams</h1>
+        <p class="hero-sub" data-i18n="hero.sub">
+          Generic SaaS boilerplates are dead. Trelva Labs builds battle-tested, TypeScript infrastructure kits you own outright—from multi-tenant MCP monetization to research-grade AI regression testing.
+        </p>
+        <div class="cta-row">
+          <a href="#catalog" class="btn btn-white"><span data-i18n="hero.cta">Explore All Kits</span> &rarr;</a>
+          <a href="./eval/" class="btn btn-ghost" data-i18n="hero.sec">See New Eval Harness</a>
+        </div>
+      </div>
+
+      <div class="hero-widget" aria-label="Trelva Labs Hub-and-Spoke IP Architecture">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.8);margin-bottom:14px;">
+          <span class="mono" style="font-weight:700;color:#fff;">TRELVA STUDIO STACK</span>
+          <span class="pill-status pill-mint">● 2 PRODUCTION SKUS</span>
+        </div>
+        <svg viewBox="0 0 420 96" fill="none" aria-hidden="true" style="width:100%;height:auto;margin-bottom:8px;">
+          <rect x="6" y="10" width="126" height="32" rx="8" fill="rgba(255,255,255,0.12)" stroke="#64DFB6" stroke-width="1.4"/>
+          <text x="69" y="30" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">SKU #1 · MCP Kit</text>
+
+          <rect x="6" y="54" width="126" height="32" rx="8" fill="rgba(255,255,255,0.12)" stroke="#64DFB6" stroke-width="1.4"/>
+          <text x="69" y="74" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">SKU #2 · Eval Kit</text>
+
+          <path d="M132 26 C175 26, 175 48, 218 48" stroke="#64DFB6" stroke-width="2" class="flow-line"/>
+          <path d="M132 70 C175 70, 175 48, 218 48" stroke="#64DFB6" stroke-width="2" class="flow-line"/>
+
+          <rect x="218" y="25" width="194" height="46" rx="12" fill="#1652F0" stroke="#64DFB6" stroke-width="1.8"/>
+          <text x="315" y="46" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">Your B2B AI Product</text>
+          <text x="315" y="61" fill="#64DFB6" font-size="9" font-family="monospace" text-anchor="middle">MONETIZED + VERIFIED</text>
+        </svg>
+        <div class="feed-row">
+          <div><strong>SKU #1 · MCP Monetize Kit</strong><br><span style="font-size:11px;opacity:.75;">Auth, atomic credits, Creem/Polar &amp; Portal</span></div>
+          <span class="pill-status pill-mint">$249+</span>
+        </div>
+        <div class="feed-row">
+          <div><strong>SKU #2 · Eval-Driven AI Harness</strong><br><span style="font-size:11px;opacity:.75;">Position-swap judge, CI gate &amp; diff UI</span></div>
+          <span class="pill-status pill-mint">$199+</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-logos">
+      <div class="container hero-logos-inner">
+        <span data-i18n="hero.strip">ENGINEERED FOR 2026–2030 AI STACKS</span>
+        <div class="stack-badges">
+          <span>TYPESCRIPT + NODE 24</span>
+          <span>MCP STREAMABLE HTTP</span>
+          <span>BIAS-MITIGATED EVALS</span>
+          <span>ZERO GPU REQUIRED</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics-band">
+    <div class="container">
+      <div class="metrics-row reveal">
+        <div class="metric-big">70<span class="mint">%</span></div>
+        <div class="metric-caption" data-i18n="m1">Engineering teams adopting Eval-Driven Development by 2028 (Gartner)</div>
+      </div>
+      <div class="metrics-row reveal reveal-d1">
+        <div class="metric-big">&lt;5<span class="mint">%</span></div>
+        <div class="metric-caption" data-i18n="m2">Of 11,000+ live MCP servers currently equipped with production billing</div>
+      </div>
+      <div class="metrics-row reveal reveal-d2">
+        <div class="metric-big">100<span class="mint">%</span></div>
+        <div class="metric-caption" data-i18n="m3">Source-code ownership — zero recurring platform fees from Trelva Labs</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section-ice">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow mono" data-i18n="cat.eyebrow">PRODUCT CATALOG</span>
+        <h2 data-i18n="cat.title">Choose a Production Kit or Bundle Both</h2>
+        <p class="section-sub" data-i18n="cat.sub">Every Trelva Labs kit is strictly typed, unit/integration tested, Docker-ready, and licensed for commercial B2B products.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- SKU 1 -->
+        <div class="sku-card reveal">
+          <span class="eyebrow mono">SKU #1 · MONETIZATION</span>
+          <h3>MCP Monetize Kit</h3>
+          <div class="price-val">$249 <span data-i18n="price.from">starting</span></div>
+          <p style="font-size:14px;color:var(--slate);margin:0;" data-i18n="s1.desc">Turn any MCP server into a paid multi-tenant B2B service in 5 minutes.</p>
+          <ul class="feat-list">
+            <li data-i18n="s1.f1">SHA-256 timing-safe tenant auth</li>
+            <li data-i18n="s1.f2">Atomic credit metering + auto-refund</li>
+            <li data-i18n="s1.f3">Creem.io &amp; Polar.sh webhooks</li>
+            <li data-i18n="s1.f4">White-label Customer Portal UI</li>
+          </ul>
+          <a href="./mcp/" class="btn btn-outline" data-i18n="s1.cta">Inspect MCP Kit →</a>
+        </div>
+
+        <!-- Bundle -->
+        <div class="sku-card featured reveal reveal-d1" id="bundle">
+          <span class="eyebrow mono" data-i18n="bundle.badge">BEST VALUE · SAVE 25%</span>
+          <h3>All-Access Studio Pass</h3>
+          <div class="price-val">$399 <span data-i18n="price.once">Indie · $999 Team</span></div>
+          <p style="font-size:14px;color:var(--slate);margin:0;" data-i18n="b.desc">Get both SKU #1 and SKU #2 together to monetize and regression-test your AI stack.</p>
+          <ul class="feat-list">
+            <li data-i18n="b.f1">Full MCP Monetize Kit source code</li>
+            <li data-i18n="b.f2">Full Eval-Driven AI Harness source code</li>
+            <li data-i18n="b.f3">White-label agency resale option ($2,199)</li>
+            <li data-i18n="b.f4">1 year of updates across both kits</li>
+          </ul>
+          <a href="#cta-bottom" class="btn btn-blue" data-i18n="b.cta">Get Studio Pass →</a>
+        </div>
+
+        <!-- SKU 2 -->
+        <div class="sku-card reveal reveal-d2">
+          <span class="eyebrow mono">SKU #2 · AI QUALITY &amp; CI</span>
+          <h3>Eval-Driven AI Harness</h3>
+          <div class="price-val">$199 <span data-i18n="price.from">starting</span></div>
+          <p style="font-size:14px;color:var(--slate);margin:0;" data-i18n="s2.desc">Catch prompt regressions, judge bias, and runaway API costs before deploy.</p>
+          <ul class="feat-list">
+            <li data-i18n="s2.f1">Position-Swap LLM-as-a-Judge calibration</li>
+            <li data-i18n="s2.f2">Agent tool-trajectory &amp; deterministic assertions</li>
+            <li data-i18n="s2.f3">Bootstrap 95% CI + Cost/P95 PR Gate</li>
+            <li data-i18n="s2.f4">HTML Regression Diff Dashboard</li>
+          </ul>
+          <a href="./eval/" class="btn btn-outline" data-i18n="s2.cta">Inspect Eval Harness →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta-bottom" class="section-white">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 data-i18n-html="cta.title">Build Safer, Monetizable AI Systems <span class="mint">Faster</span></h2>
+          <p style="margin:0;color:rgba(255,255,255,0.88);max-width:56ch;" data-i18n="cta.sub">
+            Start with one SKU or unlock the full Trelva Labs Studio Pass with zero monthly vendor lock-in.
+          </p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="./mcp/" class="btn btn-white" data-i18n="cta.b1">Explore MCP Kit</a>
+          <a href="./eval/" class="btn btn-ghost" data-i18n="cta.b2">Explore Eval Kit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#fff;font-size:16px;">Trelva Labs</strong>
+          <p style="margin:8px 0 0;max-width:44ch;" data-i18n="footer.desc">
+            Production Source-Code Infrastructure Studio for AI Engineering Teams &amp; Digital Agencies.
+          </p>
+        </div>
+        <div class="sec-badges">
+          <span class="sec-badge">SHA-256 Timing-Safe</span>
+          <span class="sec-badge">Position-Swap Evals</span>
+          <span class="sec-badge">Creem &amp; Polar Ready</span>
+          <span class="sec-badge">MIT Open-Core CLIs</span>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <span>&copy; 2026–2027 Trelva Labs.</span>
+        <span>https://trelvalabs.github.io/</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        metaTitle: 'Trelva Labs — Production Source-Code Infrastructure for AI Teams',
+        'top.banner': '<strong>Trelva Labs Studio:</strong> SKU #1 (MCP Monetization) &amp; SKU #2 (AI Eval Harness) are now live — save up to 25% with Studio Pass.',
+        'top.cta': 'Explore Product Catalog →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': 'Browse Kits',
+        'hero.pill': 'Trelva Labs · Production AI Source-Code Studio',
+        'hero.title': 'Production Source-Code <span class="mint">Infrastructure</span> for AI Teams',
+        'hero.sub': 'Generic SaaS boilerplates are dead. Trelva Labs builds battle-tested, TypeScript infrastructure kits you own outright—from multi-tenant MCP monetization to research-grade AI regression testing.',
+        'hero.cta': 'Explore All Kits',
+        'hero.sec': 'See New Eval Harness',
+        'hero.strip': 'ENGINEERED FOR 2026–2030 AI STACKS',
+        m1: 'Engineering teams adopting Eval-Driven Development by 2028 (Gartner)',
+        m2: 'Of 11,000+ live MCP servers currently equipped with production billing',
+        m3: 'Source-code ownership — zero recurring platform fees from Trelva Labs',
+        'cat.eyebrow': 'PRODUCT CATALOG',
+        'cat.title': 'Choose a Production Kit or Bundle Both',
+        'cat.sub': 'Every Trelva Labs kit is strictly typed, unit/integration tested, Docker-ready, and licensed for commercial B2B products.',
+        'price.from': 'starting',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': 'Turn any MCP server into a paid multi-tenant B2B service in 5 minutes.',
+        's1.f1': 'SHA-256 timing-safe tenant auth',
+        's1.f2': 'Atomic credit metering + auto-refund',
+        's1.f3': 'Creem.io & Polar.sh webhooks',
+        's1.f4': 'White-label Customer Portal UI',
+        's1.cta': 'Inspect MCP Kit →',
+        'bundle.badge': 'BEST VALUE · SAVE 25%',
+        'b.desc': 'Get both SKU #1 and SKU #2 together to monetize and regression-test your AI stack.',
+        'b.f1': 'Full MCP Monetize Kit source code',
+        'b.f2': 'Full Eval-Driven AI Harness source code',
+        'b.f3': 'White-label agency resale option ($2,199)',
+        'b.f4': '1 year of updates across both kits',
+        'b.cta': 'Get Studio Pass →',
+        's2.desc': 'Catch prompt regressions, judge bias, and runaway API costs before deploy.',
+        's2.f1': 'Position-Swap LLM-as-a-Judge calibration',
+        's2.f2': 'Agent tool-trajectory & deterministic assertions',
+        's2.f3': 'Bootstrap 95% CI + Cost/P95 PR Gate',
+        's2.f4': 'HTML Regression Diff Dashboard',
+        's2.cta': 'Inspect Eval Harness →',
+        'cta.title': 'Build Safer, Monetizable AI Systems <span class="mint">Faster</span>',
+        'cta.sub': 'Start with one SKU or unlock the full Trelva Labs Studio Pass with zero monthly vendor lock-in.',
+        'cta.b1': 'Explore MCP Kit',
+        'cta.b2': 'Explore Eval Kit',
+        'footer.desc': 'Production Source-Code Infrastructure Studio for AI Engineering Teams & Digital Agencies.'
+      },
+      de: {
+        metaTitle: 'Trelva Labs — Produktionsreife Quellcode-Infrastruktur für KI-Teams',
+        'top.banner': '<strong>Trelva Labs Studio:</strong> SKU #1 (MCP Monetization) &amp; SKU #2 (AI Eval Harness) sind live — 25 % sparen mit dem Studio Pass.',
+        'top.cta': 'Produktkatalog ansehen →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': 'Alle Kits',
+        'hero.pill': 'Trelva Labs · Produktions-KI-Quellcode-Studio',
+        'hero.title': 'Produktionsreife Quellcode-<span class="mint">Infrastruktur</span> für KI-Teams',
+        'hero.sub': 'Generische SaaS-Boilerplates sind tot. Trelva Labs liefert getestete TypeScript-Infrastruktur-Kits mit vollem Eigentum — von MCP-Monetarisierung bis zu KI-Regressionstests.',
+        'hero.cta': 'Alle Kits entdecken',
+        'hero.sec': 'Neues Eval Harness ansehen',
+        'hero.strip': 'ENTWICKELT FÜR KI-STACKS 2026–2030',
+        m1: 'Engineering-Teams setzen bis 2028 auf Eval-Driven Development (Gartner)',
+        m2: 'Der 11.000+ aktiven MCP-Server verfügen über produktives Billing',
+        m3: 'Quellcode-Eigentum — null laufende Plattformgebühren bei Trelva Labs',
+        'cat.eyebrow': 'PRODUKTKATALOG',
+        'cat.title': 'Einzel-Kit wählen oder beide im Bundle sichern',
+        'cat.sub': 'Jedes Trelva Labs Kit ist strikt typisiert, getestet, Docker-fertig und für kommerzielle B2B-Produkte lizenziert.',
+        'price.from': 'ab',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': 'Machen Sie jeden MCP-Server in 5 Minuten zum bezahlten Multi-Tenant-B2B-Service.',
+        's1.f1': 'SHA-256 Timing-Safe Mandanten-Auth',
+        's1.f2': 'Atomares Credit-Metering + Auto-Refund',
+        's1.f3': 'Creem.io & Polar.sh Webhooks',
+        's1.f4': 'White-Label Kundenportal-UI',
+        's1.cta': 'MCP Kit ansehen →',
+        'bundle.badge': 'BESTES ANGEBOT · 25 % SPAREN',
+        'b.desc': 'Erhalten Sie SKU #1 und SKU #2 zusammen für Monetarisierung und Regressionstests.',
+        'b.f1': 'Vollständiger MCP Monetize Kit Quellcode',
+        'b.f2': 'Vollständiger Eval-Driven AI Harness Quellcode',
+        'b.f3': 'White-Label Agentur-Lizenz ($2.199)',
+        'b.f4': '1 Jahr Updates für beide Kits',
+        'b.cta': 'Studio Pass sichern →',
+        's2.desc': 'Erkennen Sie Prompt-Regressionen, Judge-Bias und API-Kosten vor dem Deploy.',
+        's2.f1': 'Position-Swap LLM-as-a-Judge Kalibrierung',
+        's2.f2': 'Agent-Tool-Trajektorien & Assertions',
+        's2.f3': 'Bootstrap 95% CI + Kosten/P95 PR-Gate',
+        's2.f4': 'HTML Regression-Diff-Dashboard',
+        's2.cta': 'Eval Harness ansehen →',
+        'cta.title': 'Sichere, monetarisierbare KI-Systeme <span class="mint">schneller</span> bauen',
+        'cta.sub': 'Starten Sie mit einem Kit oder sichern Sie den Trelva Labs Studio Pass ohne Vendor-Lock-in.',
+        'cta.b1': 'MCP Kit ansehen',
+        'cta.b2': 'Eval Kit ansehen',
+        'footer.desc': 'Produktions-Quellcode-Studio für KI-Engineering-Teams und Digitalagenturen.'
+      },
+      ja: {
+        metaTitle: 'Trelva Labs — AIチーム向け本番ソースコード基盤スタジオ',
+        'top.banner': '<strong>Trelva Labs Studio:</strong> SKU #1 (MCP収益化) &amp; SKU #2 (AI評価ハーネス) 公開中 — Studio Passで最大25%割引。',
+        'top.cta': '製品カタログを見る →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': '製品一覧',
+        'hero.pill': 'Trelva Labs · 本番AIソースコード基盤スタジオ',
+        'hero.title': 'AIチームのための本番ソースコード<span class="mint">基盤</span>',
+        'hero.sub': '汎用SaaSテンプレートの時代は終わりました。Trelva Labsは、MCPサーバーの商用課金から研究水準のAI回帰テストまで、完全買い切りのTypeScript基盤キットを提供します。',
+        'hero.cta': 'すべてのキットを見る',
+        'hero.sec': '新作 Eval Harness を見る',
+        'hero.strip': '2026–2030年のAIスタック向けに設計',
+        m1: '2028年までにEval-Driven Developmentを採用する開発チームの割合 (Gartner)',
+        m2: '11,000以上のMCPサーバーのうち本番課金を備えた割合',
+        m3: 'ソースコード完全所有 — Trelva Labsへの月額手数料ゼロ',
+        'cat.eyebrow': '製品カタログ',
+        'cat.title': '単体キットまたはお得なStudio Passを選択',
+        'cat.sub': 'すべてのTrelva Labsキットは厳格な型定義、自動テスト済み、Docker対応で商用B2B利用が可能です。',
+        'price.from': '〜',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': 'あらゆるMCPサーバーを5分でマルチテナント有料B2Bサービスへ。',
+        's1.f1': 'SHA-256 定数時間テナント認証',
+        's1.f2': 'アトミック残高課金 + 自動返金',
+        's1.f3': 'Creem.io & Polar.sh Webhook対応',
+        's1.f4': 'ホワイトラベル顧客ポータルUI',
+        's1.cta': 'MCP Kit を見る →',
+        'bundle.badge': '一番お得 · 25% OFF',
+        'b.desc': 'SKU #1とSKU #2をセットで入手し、AIの収益化と品質保証を同時に構築。',
+        'b.f1': 'MCP Monetize Kit ソースコード一式',
+        'b.f2': 'Eval-Driven AI Harness ソースコード一式',
+        'b.f3': 'エージェンシー再販ライセンス可 ($2,199)',
+        'b.f4': '両キット1年間のアップデート付き',
+        'b.cta': 'Studio Pass を入手 →',
+        's2.desc': 'プロンプト劣化、Judgeバイアス、APIコスト急増をデプロイ前に自動検知。',
+        's2.f1': 'Position-Swap LLM-as-a-Judge 補正',
+        's2.f2': 'Agentツール実行経路 & 決定論的検証',
+        's2.f3': 'Bootstrap 95% CI + コスト/P95 PRゲート',
+        's2.f4': 'HTML 回帰差分ダッシュボード',
+        's2.cta': 'Eval Harness を見る →',
+        'cta.title': '安全で収益化可能なAIシステムを<span class="mint">より速く</span>構築',
+        'cta.sub': '単体SKUから始めることも、月額ロックインなしのStudio Passで一括導入することも可能です。',
+        'cta.b1': 'MCP Kit を見る',
+        'cta.b2': 'Eval Kit を見る',
+        'footer.desc': 'AI開発チームおよびデジタルエージェンシー向け本番ソースコード基盤スタジオ。'
+      },
+      zh: {
+        metaTitle: 'Trelva Labs — 面向 AI 团队的生产级源码基础设施',
+        'top.banner': '<strong>Trelva Labs 工作室：</strong> SKU #1 (MCP 商业化) 与 SKU #2 (AI 评测框架) 现已上线 — Studio Pass 立省 25%。',
+        'top.cta': '浏览产品目录 →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': '查看套件',
+        'hero.pill': 'Trelva Labs · 生产级 AI 源码工作室',
+        'hero.title': '面向 AI 团队的生产级源码<span class="mint">基础设施</span>',
+        'hero.sub': '通用 SaaS 模板时代已经结束。Trelva Labs 提供一次买断、完全自有的 TypeScript 基础设施套件——涵盖多租户 MCP 商业化与研究级 AI 回归测试。',
+        'hero.cta': '浏览全部套件',
+        'hero.sec': '查看最新 Eval Harness',
+        'hero.strip': '专为 2026–2030 AI 技术栈打造',
+        m1: '到 2028 年采用评测驱动开发 (Eval-Driven Dev) 的研发团队比例 (Gartner)',
+        m2: '当前 11,000+ MCP 服务器中具备生产级计费系统的比例',
+        m3: '源码完全买断所有权 — Trelva Labs 不收取任何平台月费',
+        'cat.eyebrow': '产品目录',
+        'cat.title': '选择单个生产套件，或打包购买 Studio Pass',
+        'cat.sub': '所有 Trelva Labs 套件均具备严格类型检查、完整测试、Docker 部署及商业 B2B 授权。',
+        'price.from': '起',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': '5 分钟将任意 MCP 服务器转化为付费多租户 B2B 服务。',
+        's1.f1': 'SHA-256 防时序攻击租户鉴权',
+        's1.f2': '原子级额度计费 + 异常自动退款',
+        's1.f3': '内置 Creem.io & Polar.sh 支付回调',
+        's1.f4': '白标客户自助门户 UI',
+        's1.cta': '查看 MCP Kit →',
+        'bundle.badge': '超值套装 · 立省 25%',
+        'b.desc': '同时获取 SKU #1 与 SKU #2，一站式完成 AI 商业变现与回归质量门禁。',
+        'b.f1': '完整 MCP Monetize Kit 源代码',
+        'b.f2': '完整 Eval-Driven AI Harness 源代码',
+        'b.f3': '可选白标代理转售授权 ($2,199)',
+        'b.f4': '两套产品均含 1 年持续更新',
+        'b.cta': '获取 Studio Pass →',
+        's2.desc': '在上线前自动拦截 Prompt 退化、裁判偏差与失控的 API 费用。',
+        's2.f1': 'Position-Swap LLM-as-a-Judge 校准',
+        's2.f2': 'Agent 工具调用轨迹与确定性断言',
+        's2.f3': 'Bootstrap 95% 置信区间 + 成本/P95 门禁',
+        's2.f4': 'HTML 回归差异可视化报告',
+        's2.cta': '查看 Eval Harness →',
+        'cta.title': '更快构建更安全、可变现的 AI 系统',
+        'cta.sub': '从单个 SKU 起步，或直接解锁无供应商锁定的 Trelva Labs Studio Pass。',
+        'cta.b1': '查看 MCP Kit',
+        'cta.b2': '查看 Eval Kit',
+        'footer.desc': '面向 AI 研发团队与数字代理机构的生产级源码基础设施工作室。'
+      },
+      es: {
+        metaTitle: 'Trelva Labs — Infraestructura de Código Fuente en Producción para Equipos IA',
+        'top.banner': '<strong>Trelva Labs Studio:</strong> SKU #1 (MCP Monetization) y SKU #2 (AI Eval Harness) disponibles — ahorra 25 % con Studio Pass.',
+        'top.cta': 'Ver Catálogo →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': 'Ver Kits',
+        'hero.pill': 'Trelva Labs · Estudio de Código Fuente IA en Producción',
+        'hero.title': '<span class="mint">Infraestructura</span> de Código Fuente en Producción para Equipos IA',
+        'hero.sub': 'Los boilerplates SaaS genéricos murieron. Trelva Labs crea kits en TypeScript probados en producción y de tu propiedad total: desde monetización MCP hasta regresión IA.',
+        'hero.cta': 'Explorar Todos los Kits',
+        'hero.sec': 'Ver Nuevo Eval Harness',
+        'hero.strip': 'DISEÑADO PARA STACKS IA 2026–2030',
+        m1: 'Equipos de ingeniería que adoptarán Eval-Driven Dev para 2028 (Gartner)',
+        m2: 'De los 11.000+ servidores MCP activos cuentan hoy con cobro real',
+        m3: 'Propiedad del código fuente — cero cuotas mensuales en Trelva Labs',
+        'cat.eyebrow': 'CATÁLOGO DE PRODUCTOS',
+        'cat.title': 'Elige un Kit de Producción o Combina Ambos',
+        'cat.sub': 'Cada kit de Trelva Labs incluye tipado estricto, tests automatizados, Docker y licencia comercial B2B.',
+        'price.from': 'desde',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': 'Convierte cualquier servidor MCP en un servicio B2B multi-tenant de pago en 5 minutos.',
+        's1.f1': 'Auth multi-tenant SHA-256 en tiempo constante',
+        's1.f2': 'Créditos atómicos + reembolso automático',
+        's1.f3': 'Webhooks Creem.io y Polar.sh',
+        's1.f4': 'Portal de Cliente marca blanca',
+        's1.cta': 'Ver MCP Kit →',
+        'bundle.badge': 'MEJOR VALOR · AHORRA 25%',
+        'b.desc': 'Llévate SKU #1 y SKU #2 juntos para monetizar y validar tu stack IA sin regresiones.',
+        'b.f1': 'Código completo de MCP Monetize Kit',
+        'b.f2': 'Código completo de Eval-Driven AI Harness',
+        'b.f3': 'Opción reventa agencia marca blanca ($2.199)',
+        'b.f4': '1 año de actualizaciones en ambos kits',
+        'b.cta': 'Obtener Studio Pass →',
+        's2.desc': 'Detecta regresiones de prompts, sesgos del juez y sobrecostos API antes de desplegar.',
+        's2.f1': 'Calibración LLM-as-a-Judge con Position-Swap',
+        's2.f2': 'Trayectoria de herramientas de agentes',
+        's2.f3': 'IC Bootstrap 95% + Gate de Costo/P95',
+        's2.f4': 'Dashboard HTML de Regresión',
+        's2.cta': 'Ver Eval Harness →',
+        'cta.title': 'Construye Sistemas IA Seguros y Rentables <span class="mint">Más Rápido</span>',
+        'cta.sub': 'Empieza con un SKU o desbloquea el Studio Pass sin bloqueos mensuales.',
+        'cta.b1': 'Ver MCP Kit',
+        'cta.b2': 'Ver Eval Kit',
+        'footer.desc': 'Estudio de Infraestructura de Código Fuente para Equipos de Ingeniería IA y Agencias.'
+      },
+      id: {
+        metaTitle: 'Trelva Labs — Infrastruktur Source-Code Siap Produksi untuk Tim AI',
+        'top.banner': '<strong>Trelva Labs Studio:</strong> SKU #1 (MCP Monetization) &amp; SKU #2 (AI Eval Harness) sudah tersedia — hemat hingga 25% dengan Studio Pass.',
+        'top.cta': 'Lihat Katalog Produk →',
+        'nav.sku1': 'MCP Monetize Kit',
+        'nav.sku2': 'Eval Harness',
+        'nav.bundle': 'Studio Pass',
+        'nav.explore': 'Lihat Kit',
+        'hero.pill': 'Trelva Labs · Studio Source-Code AI Siap Produksi',
+        'hero.title': '<span class="mint">Infrastruktur</span> Source-Code Siap Produksi untuk Tim AI',
+        'hero.sub': 'Boilerplate SaaS generik sudah mati. Trelva Labs membangun kit infrastruktur TypeScript yang teruji dan Anda miliki penuh—mulai dari monetisasi MCP hingga testing regresi AI berbasis riset.',
+        'hero.cta': 'Jelajahi Semua Kit',
+        'hero.sec': 'Lihat Eval Harness Baru',
+        'hero.strip': 'DIRANCANG UNTUK STACK AI 2026–2030',
+        m1: 'Tim engineering yang mengadopsi Eval-Driven Development pada 2028 (Gartner)',
+        m2: 'Dari 11.000+ MCP server yang sudah punya sistem billing produksi',
+        m3: 'Kepemilikan penuh source code — nol biaya bulanan ke Trelva Labs',
+        'cat.eyebrow': 'KATALOG PRODUK',
+        'cat.title': 'Pilih Satu Kit Produksi atau Ambil Bundle Keduanya',
+        'cat.sub': 'Setiap kit Trelva Labs teruji ketat, siap Docker, dan berlisensi resmi untuk produk komersial B2B.',
+        'price.from': 'mulai',
+        'price.once': 'Indie · $999 Team',
+        's1.desc': 'Ubah MCP server apa pun menjadi layanan B2B berbayar dalam 5 menit.',
+        's1.f1': 'Auth multi-tenant SHA-256 timing-safe',
+        's1.f2': 'Metering kredit atomik + auto-refund',
+        's1.f3': 'Webhook Creem.io & Polar.sh idempoten',
+        's1.f4': 'Customer Portal White-Label (/portal)',
+        's1.cta': 'Lihat MCP Kit →',
+        'bundle.badge': 'PALING HEMAT · DISKON 25%',
+        'b.desc': 'Miliki SKU #1 dan SKU #2 sekaligus untuk memonetisasi sekaligus menguji kualitas AI Anda.',
+        'b.f1': 'Source code penuh MCP Monetize Kit',
+        'b.f2': 'Source code penuh Eval-Driven AI Harness',
+        'b.f3': 'Opsi jual ulang White-Label Agensi ($2,199)',
+        'b.f4': 'Update 1 tahun untuk kedua produk',
+        'b.cta': 'Ambil Studio Pass →',
+        's2.desc': 'Tangkap penurunan kualitas prompt, bias judge, dan pembengkakan biaya API sebelum deploy.',
+        's2.f1': 'Kalibrasi Position-Swap LLM-as-a-Judge',
+        's2.f2': 'Skor trajektori tool agen & asersi deterministik',
+        's2.f3': 'Bootstrap 95% CI + Gate Biaya/P95 di CI',
+        's2.f4': 'Dashboard HTML Laporan Regresi',
+        's2.cta': 'Lihat Eval Harness →',
+        'cta.title': 'Bangun Sistem AI yang Aman & Menghasilkan <span class="mint">Lebih Cepat</span>',
+        'cta.sub': 'Mulai dari satu SKU atau buka akses penuh Trelva Labs Studio Pass tanpa biaya langganan.',
+        'cta.b1': 'Jelajahi MCP Kit',
+        'cta.b2': 'Jelajahi Eval Kit',
+        'footer.desc': 'Studio Infrastruktur Source-Code untuk Tim Engineering AI & Agensi Digital.'
+      }
+    };
+
+    function applyLang(lang) {
+      if (!TRANSLATIONS[lang]) lang = 'en';
+      const dict = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.metaTitle;
+      document.getElementById('langSelect').value = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (k && dict[k] !== undefined) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-html');
+        if (k && dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+      try { localStorage.setItem('trelva_lang', lang); } catch {}
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => applyLang(e.target.value));
+    (function init() {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('trelva_lang'); } catch {}
+      applyLang((q && TRANSLATIONS[q]) ? q : ((saved && TRANSLATIONS[saved]) ? saved : 'en'));
+
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
