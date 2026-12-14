@@ -47,8 +47,11 @@
     .nav-cta { background: var(--blue); color: var(--white) !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; }
     .lang-select { border: 1px solid #CBD5E1; background: var(--ice); color: var(--ink); border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
-    .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 80% 18%, #2563EB 0%, #1652F0 45%, #1140C9 100%); color: var(--white); padding: 68px 0; }
-    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 80% 18%, #2563EB 0%, #1652F0 45%, #1140C9 100%); color: var(--white); padding: 68px 0 0; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding-bottom: 56px; }
+    .hero-logos { position: relative; z-index: 2; background: rgba(4, 27, 62, 0.28); border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 16px 0; }
+    .hero-logos-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+    .stack-badges { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 700; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.92); }
     .eyebrow-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
     .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--mint-soft); display: inline-block; animation: pulse-live 2.4s ease-in-out infinite; }
     @keyframes pulse-live { 0%, 100% { box-shadow: 0 0 0 3px rgba(100,223,182,0.22); } 50% { box-shadow: 0 0 0 7px rgba(100,223,182,0.06); } }
@@ -165,6 +168,18 @@
         </div>
       </div>
     </div>
+
+    <div class="hero-logos">
+      <div class="container hero-logos-inner">
+        <span data-i18n="hero.strip">MODEL-AGNOSTIC &amp; METHOD-VERIFIED</span>
+        <div class="stack-badges">
+          <span>OPENAI / GEMINI / ANTHROPIC / VLLM</span>
+          <span>POSITION-SWAP JUDGES</span>
+          <span>ROGAN-GLADEN + 95% CI</span>
+          <span>ZERO GPU · $0 CI MOCK</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="science" class="section-ice">
@@ -231,7 +246,39 @@
     </div>
   </section>
 
-  <section id="pricing" class="section-white">
+  <section id="use-cases" class="section-white">
+    <div class="container">
+      <span class="eyebrow mono" data-i18n="uc.eyebrow">REAL-WORLD USE CASES</span>
+      <h2 data-i18n="uc.title">Who Ships Faster with Eval-Driven Harness</h2>
+      <p class="section-sub" data-i18n="uc.sub">Built to be model-agnostic and future-proof across OpenAI, Gemini, Anthropic proxies, and local vLLM/Ollama endpoints.</p>
+
+      <div class="grid-3">
+        <div class="arch-card">
+          <div>
+            <span class="eyebrow mono" style="margin-bottom:6px;" data-i18n="uc.c1tag">CI/CD PR GATE</span>
+            <h3 data-i18n="uc.c1t">Production AI Teams</h3>
+            <p data-i18n="uc.c1d">Automatically fail GitHub Actions pull requests whenever a prompt tweak or model swap degrades calibrated pass rates or exceeds cost/P95 budgets.</p>
+          </div>
+        </div>
+        <div class="arch-card">
+          <div>
+            <span class="eyebrow mono" style="margin-bottom:6px;" data-i18n="uc.c2tag">TRAJECTORY SAFETY</span>
+            <h3 data-i18n="uc.c2t">Agent &amp; MCP Engineers</h3>
+            <p data-i18n="uc.c2d">Verify exact tool-call order, required JSON arguments, and max-step limits deterministically before autonomous agents touch sensitive workflows.</p>
+          </div>
+        </div>
+        <div class="arch-card">
+          <div>
+            <span class="eyebrow mono" style="margin-bottom:6px;" data-i18n="uc.c3tag">REPRODUCIBLE BENCHMARKS</span>
+            <h3 data-i18n="uc.c3t">AI Researchers &amp; Labs</h3>
+            <p data-i18n="uc.c3d">Produce peer-review-defensible evaluation reports using Position-Swap order bias checks, Rogan-Gladen prevalence adjustment, and deterministic 95% CIs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section-ice">
     <div class="container">
       <span class="eyebrow mono" data-i18n="p.eyebrow">COMMERCIAL LICENSING</span>
       <h2 data-i18n="p.title">Own the Complete Eval Harness Source Code</h2>
@@ -293,6 +340,7 @@
         'hero.sub': 'Grounded in ICSE/NeurIPS LLM-as-a-Judge calibration literature. Audit agent tool trajectories, swap-test judge position bias, compute 95% bootstrap CIs, and block costly PRs automatically.',
         'hero.cta': 'View License Tiers →',
         'hero.back': 'Bundle with MCP Kit',
+        'hero.strip': 'MODEL-AGNOSTIC & METHOD-VERIFIED',
         'sci.eyebrow': 'RESEARCH-GROUNDED ARCHITECTURE',
         'sci.title': 'Built Beyond Naive Prompt Wrappers',
         'sci.sub': 'Raw LLM-as-a-Judge scores suffer from position bias and drift. Our harness implements three verification pillars from SE4AI literature.',
@@ -302,6 +350,18 @@
         'c2.d': 'Validates ordered/unordered tool selection, required arguments, and max-step limits alongside JSON schema & regex assertions.',
         'c3.t': 'Cost & P95 PR Gate',
         'c3.d': 'Exits non-zero in GitHub Actions on regression or budget breach and outputs a Trelva HTML Diff Dashboard for CTO sign-off.',
+        'uc.eyebrow': 'REAL-WORLD USE CASES',
+        'uc.title': 'Who Ships Faster with Eval-Driven Harness',
+        'uc.sub': 'Built to be model-agnostic and future-proof across OpenAI, Gemini, Anthropic proxies, and local vLLM/Ollama endpoints.',
+        'uc.c1tag': 'CI/CD PR GATE',
+        'uc.c1t': 'Production AI Teams',
+        'uc.c1d': 'Automatically fail GitHub Actions pull requests whenever a prompt tweak or model swap degrades calibrated pass rates or exceeds cost/P95 budgets.',
+        'uc.c2tag': 'TRAJECTORY SAFETY',
+        'uc.c2t': 'Agent & MCP Engineers',
+        'uc.c2d': 'Verify exact tool-call order, required JSON arguments, and max-step limits deterministically before autonomous agents touch sensitive workflows.',
+        'uc.c3tag': 'REPRODUCIBLE BENCHMARKS',
+        'uc.c3t': 'AI Researchers & Labs',
+        'uc.c3d': 'Produce peer-review-defensible evaluation reports using Position-Swap order bias checks, Rogan-Gladen prevalence adjustment, and deterministic 95% CIs.',
         'p.eyebrow': 'COMMERCIAL LICENSING',
         'p.title': 'Own the Complete Eval Harness Source Code',
         'p.sub': 'Runs 100% on CPU with MockProvider ($0 CI) or any OpenAI-compatible model endpoint.',
@@ -331,6 +391,7 @@
         'hero.sub': 'Basierend auf ICSE/NeurIPS LLM-as-a-Judge-Forschung. Prüfen Sie Agent-Trajektorien, Position-Bias per Swap-Test, 95%-CI und blockieren Sie teure PRs.',
         'hero.cta': 'Lizenzen ansehen →',
         'hero.back': 'Im Studio Pass bündeln',
+        'hero.strip': 'MODELLUNABHÄNGIG & METHODISCH VALIDIERT',
         'sci.eyebrow': 'FORSCHUNGSBASIERTE ARCHITEKTUR',
         'sci.title': 'Mehr als ein einfacher Prompt-Wrapper',
         'sci.sub': 'Rohe LLM-Judge-Scores leiden unter Position-Bias und Drift. Unser Harness setzt drei Säulen aus der SE4AI-Literatur um.',
@@ -340,6 +401,18 @@
         'c2.d': 'Prüft Tool-Reihenfolge, Pflichtargumente und Schrittlimits zusammen mit JSON-Schema- und Regex-Assertions.',
         'c3.t': 'Kosten- & P95-PR-Gate',
         'c3.d': 'Stoppt fehlerhafte PRs in GitHub Actions und erzeugt ein Trelva HTML-Diff-Dashboard.',
+        'uc.eyebrow': 'PRAXIS-SZENARIEN',
+        'uc.title': 'Für wen dieses Eval-Harness gebaut wurde',
+        'uc.sub': 'Modellunabhängig und zukunftssicher über OpenAI, Gemini, Anthropic-Proxies sowie lokale vLLM/Ollama-Endpoints hinweg.',
+        'uc.c1tag': 'CI/CD PR-GATE',
+        'uc.c1t': 'Produktive KI-Teams',
+        'uc.c1d': 'Stoppt GitHub-Actions-PRs automatisch, sobald Prompt-Änderungen oder Modellwechsel die Pass-Rate senken oder Kosten/P95 sprengen.',
+        'uc.c2tag': 'TRAJEKTORIEN-SCHUTZ',
+        'uc.c2t': 'Agent- & MCP-Engineers',
+        'uc.c2d': 'Prüft exakte Tool-Call-Reihenfolgen, JSON-Pflichtfelder und Schrittlimits deterministisch vor dem produktiven Einsatz.',
+        'uc.c3tag': 'REPRODUZIERBARE BENCHMARKS',
+        'uc.c3t': 'KI-Forscher & Labs',
+        'uc.c3d': 'Erzeugt wissenschaftlich belastbare Reports mit Position-Swap-Bias-Checks, Rogan-Gladen-Kalibrierung und 95 %-Bootstrap-CIs.',
         'p.eyebrow': 'KOMMERZIELLE LIZENZEN',
         'p.title': 'Vollständiger Eval-Harness-Quellcode',
         'p.sub': 'Läuft zu 100 % auf CPU mit MockProvider ($0 CI) oder jedem OpenAI-kompatiblen Endpoint.',
@@ -369,6 +442,7 @@
         'hero.sub': 'ICSE/NeurIPSのLLM-as-a-Judge校正研究に基づく評価基盤。Agentのツール経路検証、位置バイアス検知、95%信頼区間算出、コストゲートをCIに統合します。',
         'hero.cta': 'ライセンスを見る →',
         'hero.back': 'MCP Kit とセットで購入',
+        'hero.strip': 'モデル非依存 · 研究手法実装済み',
         'sci.eyebrow': '研究に基づくアーキテクチャ',
         'sci.title': '単なるプロンプト比較ツールではない',
         'sci.sub': '生のLLM評価は順序バイアスに左右されます。本キットはSE4AI論文の3つの検証手法を実装しています。',
@@ -378,6 +452,18 @@
         'c2.d': 'ツール呼び出し順序、必須引数、最大ステップ数をJSON/正規表現アサーションと共に自動検証します。',
         'c3.t': 'コスト & P95遅延 PRゲート',
         'c3.d': '劣化や予算超過時にGitHub Actionsを終了コード1で停止し、HTML回帰レポートを出力します。',
+        'uc.eyebrow': '導入ユースケース',
+        'uc.title': 'Eval-Driven Harness の主な活用シーン',
+        'uc.sub': 'OpenAI、Gemini、Anthropicプロキシ、ローカルのvLLM/Ollamaまでモデルを問わず将来にわたって動作します。',
+        'uc.c1tag': 'CI/CD PRゲート',
+        'uc.c1t': '本番AI開発チーム',
+        'uc.c1d': 'プロンプト修正やモデル切替で補正合格率が低下したりコスト/P95予算を超えた場合、GitHub ActionsのPRを自動ブロックします。',
+        'uc.c2tag': '実行経路の安全性',
+        'uc.c2t': 'Agent・MCP エンジニア',
+        'uc.c2d': 'エージェントが重要処理を実行する前に、ツール呼び出し順、必須JSON引数、最大ステップ数を決定論的に検証します。',
+        'uc.c3tag': '再現可能なベンチマーク',
+        'uc.c3t': 'AI研究者・ラボ',
+        'uc.c3d': 'Position-Swapによる位置バイアス検証、Rogan-Gladen補正、決定論的95%信頼区間で査読水準の評価レポートを生成します。',
         'p.eyebrow': '商用ライセンス',
         'p.title': 'Eval Harness ソースコードを完全所有',
         'p.sub': 'CPUのみ・MockProvider($0 CI)およびOpenAI互換APIで即座に動作します。',
@@ -407,6 +493,7 @@
         'hero.sub': '基于 ICSE/NeurIPS 的 LLM-as-a-Judge 校准研究。自动验证 Agent 工具轨迹、交叉交换检测位置偏见、计算 95% 置信区间并拦截高成本 PR。',
         'hero.cta': '查看授权方案 →',
         'hero.back': '与 MCP Kit 打包购买',
+        'hero.strip': '模型无关架构 · 经过方法论验证',
         'sci.eyebrow': '基于前沿研究的架构',
         'sci.title': '超越简陋的 Prompt 对比脚本',
         'sci.sub': '未经校准的 LLM 裁判极易受文本顺序与长度偏见影响。本套件实现了 SE4AI 文献中的三大验证支柱。',
@@ -416,6 +503,18 @@
         'c2.d': '与 JSON Schema / 正则断言协同验证工具调用顺序、必填参数及最大步数限制。',
         'c3.t': '成本与 P95 延迟 PR 门禁',
         'c3.d': '质量退化或预算超标时在 GitHub Actions 自动失败阻断，并生成 HTML 回归报告。',
+        'uc.eyebrow': '实际应用场景',
+        'uc.title': '谁最适合使用 Eval-Driven Harness',
+        'uc.sub': '完全与底层模型解耦，无缝适配 OpenAI、Gemini、Anthropic 代理以及本地 vLLM / Ollama 接口。',
+        'uc.c1tag': 'CI/CD PR 门禁',
+        'uc.c1t': '生产级 AI 工程团队',
+        'uc.c1d': '每当修改 Prompt 或切换模型导致校准通过率下滑或成本/P95 延迟超标时，自动阻断 GitHub Actions PR 合并。',
+        'uc.c2tag': '调用轨迹安全',
+        'uc.c2t': 'Agent 与 MCP 工程师',
+        'uc.c2d': '在智能体触碰敏感业务前，确定性校验工具调用顺序、必填 JSON 参数与最大执行步数。',
+        'uc.c3tag': '可复现实验基准',
+        'uc.c3t': 'AI 研究人员与实验室',
+        'uc.c3d': '结合 Position-Swap 偏见检测、Rogan-Gladen 校准与确定性 95% 置信区间，输出经得起同行评审的评测报告。',
         'p.eyebrow': '商业授权',
         'p.title': '一次买断 Eval Harness 完整源码',
         'p.sub': '100% 纯 CPU 运行（内置零成本 MockProvider），并支持任意 OpenAI 兼容接口。',
@@ -445,6 +544,7 @@
         'hero.sub': 'Basado en literatura ICSE/NeurIPS sobre calibración LLM-as-a-Judge. Audita trayectorias de agentes, detecta sesgo de posición, calcula IC del 95 % y bloquea PRs costosos.',
         'hero.cta': 'Ver Licencias →',
         'hero.back': 'Combinar con MCP Kit',
+        'hero.strip': 'AGNÓSTICO AL MODELO · MÉTODOS VERIFICADOS',
         'sci.eyebrow': 'ARQUITECTURA BASADA EN INVESTIGACIÓN',
         'sci.title': 'Más Allá de Wrappers Básicos de Prompts',
         'sci.sub': 'Las puntuaciones crudas de LLM-as-a-Judge sufren sesgos de posición. Este harness implementa tres pilares de verificación SE4AI.',
@@ -454,6 +554,18 @@
         'c2.d': 'Valida orden de herramientas, argumentos obligatorios y límite de pasos junto a aserciones JSON y regex.',
         'c3.t': 'Gate PR de Costo y P95',
         'c3.d': 'Falla automáticamente en GitHub Actions ante regresiones o excesos de presupuesto y genera un dashboard HTML.',
+        'uc.eyebrow': 'CASOS DE USO REALES',
+        'uc.title': 'Quién Despliega Más Rápido con Eval-Driven Harness',
+        'uc.sub': 'Totalmente agnóstico al modelo: funciona con OpenAI, Gemini, proxies de Anthropic y endpoints locales vLLM/Ollama.',
+        'uc.c1tag': 'GATE PR CI/CD',
+        'uc.c1t': 'Equipos IA en Producción',
+        'uc.c1d': 'Bloquea automáticamente PRs en GitHub Actions cuando un ajuste de prompt o cambio de modelo degrada la calidad o el presupuesto.',
+        'uc.c2tag': 'SEGURIDAD DE TRAYECTORIA',
+        'uc.c2t': 'Ingenieros de Agentes y MCP',
+        'uc.c2d': 'Verifica el orden exacto de herramientas, argumentos JSON obligatorios y límites de pasos antes de tocar flujos críticos.',
+        'uc.c3tag': 'BENCHMARKS REPRODUCIBLES',
+        'uc.c3t': 'Investigadores y Laboratorios IA',
+        'uc.c3d': 'Genera evaluaciones defendibles ante revisores con Position-Swap, ajuste Rogan-Gladen e intervalos Bootstrap del 95 %.',
         'p.eyebrow': 'LICENCIAS COMERCIALES',
         'p.title': 'Posee el Código Fuente Completo de Eval Harness',
         'p.sub': 'Funciona 100 % en CPU con MockProvider ($0 CI) o cualquier endpoint compatible con OpenAI.',
@@ -483,6 +595,7 @@
         'hero.sub': 'Berbasis literatur kalibrasi LLM-as-a-Judge ICSE/NeurIPS. Audit trajektori tool agen, uji bias posisi dengan swap-test, hitung Bootstrap 95% CI, dan blokir PR boros secara otomatis.',
         'hero.cta': 'Lihat Paket Lisensi →',
         'hero.back': 'Bundle dengan MCP Kit',
+        'hero.strip': 'MODEL-AGNOSTIC · TERUJI SECARA METODE',
         'sci.eyebrow': 'ARSITEKTUR BERBASIS RISET',
         'sci.title': 'Jauh Melampaui Sekadar Wrapper Prompt Biasa',
         'sci.sub': 'Skor LLM-as-a-Judge mentah rentan terhadap bias urutan dan drift. Harness ini menerapkan 3 pilar verifikasi dari literatur SE4AI.',
@@ -492,6 +605,18 @@
         'c2.d': 'Memvalidasi urutan pemanggilan tool, argumen wajib, dan batas langkah bersama asersi JSON & regex.',
         'c3.t': 'Gerbang Biaya & Latensi P95',
         'c3.d': 'Menggagalkan CI di GitHub Actions saat kualitas turun atau biaya melampaui budget, plus menghasilkan Dashboard HTML.',
+        'uc.eyebrow': 'STUDI KASUS PENGGUNAAN',
+        'uc.title': 'Siapa yang Cocok Memakai Eval-Driven Harness',
+        'uc.sub': 'Dirancang model-agnostic dan future-proof untuk OpenAI, Gemini, proxy Anthropic, hingga endpoint lokal vLLM/Ollama.',
+        'uc.c1tag': 'CI/CD PR GATE',
+        'uc.c1t': 'Tim AI Produksi',
+        'uc.c1d': 'Otomatis menggagalkan PR GitHub Actions saat revisi prompt atau ganti model menurunkan pass rate terkalibrasi atau melampaui budget biaya/P95.',
+        'uc.c2tag': 'KEAMANAN TRAJEKTORI',
+        'uc.c2t': 'Engineer Agen & MCP',
+        'uc.c2d': 'Memvalidasi urutan pemanggilan tool, argumen JSON wajib, dan batas langkah secara deterministik sebelum agen menyentuh alur sensitif.',
+        'uc.c3tag': 'BENCHMARK REPRODUKTIF',
+        'uc.c3t': 'Peneliti & Lab AI',
+        'uc.c3d': 'Menghasilkan laporan evaluasi yang kuat secara ilmiah dengan uji bias urutan Position-Swap, kalibrasi Rogan-Gladen, dan Bootstrap 95% CI.',
         'p.eyebrow': 'LISENSI KOMERSIAL',
         'p.title': 'Miliki Source Code Lengkap Eval Harness',
         'p.sub': 'Jalan 100% di CPU dengan MockProvider ($0 CI) atau endpoint model OpenAI-compatible apa pun.',
