@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#1652F0"/>
+  <!-- Left top bar with diagonal cut -->
+  <polygon points="13,13 37,13 26,24 13,24" fill="#FFFFFF"/>
+  <!-- Right top bar matching diagonal cut -->
+  <polygon points="40,13 51,13 51,24 29,24" fill="#FFFFFF"/>
+  <!-- Bold vertical stem -->
+  <rect x="27" y="26" width="10" height="25" fill="#FFFFFF"/>
+  <!-- Mint green accent dot bottom-right -->
+  <circle cx="45.5" cy="45.5" r="5" fill="#34D399"/>
+</svg>
