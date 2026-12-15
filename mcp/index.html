@@ -200,9 +200,8 @@
       animation: flow-dash 1.8s linear infinite;
     }
     .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 1;
+      transform: none;
     }
     .reveal.is-visible {
       opacity: 1;
@@ -591,7 +590,7 @@
           <a href="#architecture" data-i18n="nav.arch">Architecture</a>
           <a href="#modules" data-i18n="nav.modules">Core Modules</a>
           <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-          <a href="./QUICKSTART_5_MINUTES.md" class="nav-cta" data-i18n="nav.quickstart">Quickstart</a>
+          <a href="./quickstart.html" class="nav-cta" data-i18n="nav.quickstart">Quickstart</a>
         </nav>
         <select id="langSelect" class="lang-select" aria-label="Language">
           <option value="en">EN · English</option>
@@ -620,7 +619,8 @@
         </p>
         <div class="cta-row">
           <a href="#pricing" class="btn btn-white"><span data-i18n="hero.ctaPricing">View License Tiers</span> <span aria-hidden="true">&rarr;</span></a>
-          <a href="./QUICKSTART_5_MINUTES.md" class="btn btn-ghost" data-i18n="hero.secQuick">5-Minute Quickstart</a>
+          <a href="./quickstart.html" class="btn btn-ghost" data-i18n="hero.secQuick">5-Minute Quickstart</a>
+          <a href="https://github.com/trelvalabs/mcp-kit-cli" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="hero.cli">Inspect Open-Core CLI &rarr;</a>
         </div>
       </div>
 
@@ -979,6 +979,7 @@
         'hero.ctaPricing': 'View License Tiers',
         'hero.secArch': 'View Architecture',
         'hero.secQuick': '5-Minute Quickstart',
+        'hero.cli': 'Inspect Open-Core CLI →',
         'hero.strip': 'PRODUCTION STANDARDS BUILT IN',
         'metrics.m1': 'MCP servers live across developer ecosystems in late 2026',
         'metrics.m2': 'Currently monetized with multi-tenant auth and production billing',
@@ -1093,6 +1094,7 @@
         'hero.ctaPricing': 'Lizenzpakete ansehen',
         'hero.secArch': 'Architektur ansehen',
         'hero.secQuick': '5-Minuten-Quickstart',
+        'hero.cli': 'Open-Core-CLI ansehen →',
         'hero.strip': 'INTEGRIERTE PRODUKTIONSSTANDARDS',
         'metrics.m1': 'MCP-Server Ende 2026 im Entwickler-Ökosystem aktiv',
         'metrics.m2': 'Derzeit mit Multi-Tenant-Auth und produktivem Billing monetarisiert',
@@ -1207,6 +1209,7 @@
         'hero.ctaPricing': 'ライセンスを見る',
         'hero.secArch': '設計を見る',
         'hero.secQuick': '5分クイックスタート',
+        'hero.cli': 'Open-Core CLI を見る →',
         'hero.strip': '本番品質の標準機能を標準搭載',
         'metrics.m1': '2026年末時点で開発者エコシステムに公開されているMCPサーバー数',
         'metrics.m2': 'マルチテナント認証と本番課金を備えたMCPサーバーの割合',
@@ -1321,6 +1324,7 @@
         'hero.ctaPricing': '查看授权方案',
         'hero.secArch': '查看架构设计',
         'hero.secQuick': '5分钟快速启动',
+        'hero.cli': '查看开源 CLI 代码 →',
         'hero.strip': '内置生产级安全与计费标准',
         'metrics.m1': '2026年底开发者生态中已上线的 MCP 服务器数量',
         'metrics.m2': '已完成多租户鉴权与生产级计费商业化的比例',
@@ -1435,6 +1439,7 @@
         'hero.ctaPricing': 'Ver Licencias',
         'hero.secArch': 'Ver Arquitectura',
         'hero.secQuick': 'Guía de 5 Minutos',
+        'hero.cli': 'Ver CLI Open-Core →',
         'hero.strip': 'ESTÁNDARES DE PRODUCCIÓN INTEGRADOS',
         'metrics.m1': 'Servidores MCP activos en el ecosistema de desarrolladores a finales de 2026',
         'metrics.m2': 'Actualmente monetizados con autenticación multi-tenant y facturación real',
@@ -1549,6 +1554,7 @@
         'hero.ctaPricing': 'Lihat Paket Lisensi',
         'hero.secArch': 'Lihat Arsitektur Kit',
         'hero.secQuick': 'Panduan 5 Menit Jalan',
+        'hero.cli': 'Lihat Open-Core CLI →',
         'hero.strip': 'STANDAR PRODUKSI SIAP PAKAI',
         'metrics.m1': 'MCP server sudah beredar di ekosistem developer pada akhir 2026',
         'metrics.m2': 'Baru sebagian kecil yang memiliki otentikasi multi-tenant & sistem pembayaran siap produksi',

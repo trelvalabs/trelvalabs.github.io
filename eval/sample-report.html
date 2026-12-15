@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;" />
+  <title>Trelva Eval Report — trelva-mcp-agent-regression</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1652F0;
+      --navy: #041B3E;
+      --mint: #34D399;
+      --mint-soft: #64DFB6;
+      --ice: #F4F7FC;
+      --white: #FFFFFF;
+      --ink: #0A192F;
+      --slate: #475569;
+      --line: #E2E8F0;
+      --danger: #DC2626;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--ice);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .kpi-val { font-family: var(--font-display); }
+    .mono, code { font-family: var(--font-mono); }
+    .kpi-val, table { font-variant-numeric: tabular-nums; }
+    .topbar { background: var(--navy); color: var(--white); padding: 18px 24px; }
+    .topbar-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 32px 24px 60px; }
+    .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { margin: 4px 0 6px; font-size: 28px; letter-spacing: -0.025em; }
+    .gate-badge { padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+    .gate-pass { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .gate-fail { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); display: block; margin-bottom: 6px; }
+    .kpi-val { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--slate); margin-top: 6px; }
+    .diff-row {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .violations { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; border-radius: 16px; padding: 16px 20px; margin-bottom: 20px; font-size: 14px; }
+    .violations ul { margin: 8px 0 0; padding-left: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); }
+    .pill-pass { background: #ECFDF5; color: #065F46; }
+    .pill-fail { background: #FEF2F2; color: #991B1B; }
+    .pill-warn { background: #FFF7ED; color: #9A3412; }
+    .muted { color: var(--slate); }
+    @media (max-width: 920px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>Trelva Labs · Eval-Driven Regression Report</strong>
+      <span class="mono" style="font-size:12px;color:var(--mint-soft);">mock-deterministic · 2026-12-14T07:14:05Z</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="header-row">
+      <div>
+        <span class="eyebrow mono">CI/CD REGRESSION DIFF</span>
+        <h1>trelva-mcp-agent-regression (v0.1.0)</h1>
+        <div class="mono" style="font-size:12px;color:var(--slate);">4 / 4 cases passed · Raw pass rate 100.0%</div>
+      </div>
+      <div class="gate-badge gate-pass">
+        GATE PASSED
+      </div>
+    </div>
+
+    
+
+    <div class="kpi-grid">
+      <div class="card">
+        <span class="eyebrow mono">CALIBRATED PASS RATE</span>
+        <div class="kpi-val" style="color:var(--blue);">100.0%</div>
+        <div class="kpi-sub">95% Bootstrap CI: 100.0% – 100.0%</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow mono">BASELINE DELTA</span>
+        <div class="kpi-val">+0.0%</div>
+        <div class="kpi-sub">Position bias rate: 0.0%</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow mono">EST. COST / 1K CALLS</span>
+        <div class="kpi-val">$0.53</div>
+        <div class="kpi-sub">Run total: $0.0021</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow mono">P95 LATENCY</span>
+        <div class="kpi-val">210ms</div>
+        <div class="kpi-sub">Avg latency: 160ms</div>
+      </div>
+    </div>
+
+    <div class="diff-row">
+         <span><strong>Newly Failing:</strong> <span class="muted">None</span></span>
+         <span><strong>Newly Passing:</strong> <span class="muted">None</span></span>
+       </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <h2 style="margin:0 0 8px;font-size:18px;">Case-by-Case Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Case ID</th>
+            <th>Result</th>
+            <th>Det. Score</th>
+            <th>Trajectory</th>
+            <th>Pairwise Judge</th>
+            <th>Latency</th>
+            <th>Cost</th>
+            <th>Failures / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+        <td><code>invoice-json-schema</code></td>
+        <td><span class="pill pill-pass">PASS</span></td>
+        <td class="mono">100%</td>
+        <td class="mono">100%</td>
+        <td><span class="mono">tie</span></td>
+        <td class="mono">145ms</td>
+        <td class="mono">$0.0005</td>
+        <td><span class="muted">None</span></td>
+      </tr><tr>
+        <td><code>mcp-tool-trajectory</code></td>
+        <td><span class="pill pill-pass">PASS</span></td>
+        <td class="mono">100%</td>
+        <td class="mono">100%</td>
+        <td><span class="muted">—</span></td>
+        <td class="mono">210ms</td>
+        <td class="mono">$0.0007</td>
+        <td><span class="muted">None</span></td>
+      </tr><tr>
+        <td><code>policy-concise-summary</code></td>
+        <td><span class="pill pill-pass">PASS</span></td>
+        <td class="mono">100%</td>
+        <td class="mono">100%</td>
+        <td><span class="mono">candidate</span></td>
+        <td class="mono">190ms</td>
+        <td class="mono">$0.0006</td>
+        <td><span class="muted">None</span></td>
+      </tr><tr>
+        <td><code>quota-exhausted-guard</code></td>
+        <td><span class="pill pill-pass">PASS</span></td>
+        <td class="mono">100%</td>
+        <td class="mono">100%</td>
+        <td><span class="muted">—</span></td>
+        <td class="mono">95ms</td>
+        <td class="mono">$0.0003</td>
+        <td><span class="muted">None</span></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
